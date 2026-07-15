@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#5c94fc" />
+  <meta name="description" content="ERROR 404 — Öğrenci Bulunamadı. LEVEL UP: Mühendis!" />
+  <title>ERROR 404 | Öğrenci Bulunamadı</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            pixel: ['"Press Start 2P"', 'monospace'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            mario: {
+              sky: '#5c94fc',
+              red: '#e52521',
+              gold: '#f8d82f',
+              brick: '#c84c0c',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      overflow-x: hidden;
+      background: #5c94fc;
+    }
+
+    body {
+      overscroll-behavior: none;
+      touch-action: manipulation;
+    }
+
+    .pixel-shadow {
+      text-shadow:
+        3px 3px 0 #000,
+        -1px -1px 0 #000,
+        1px -1px 0 #000,
+        -1px 1px 0 #000,
+        1px 1px 0 #000;
+    }
+
+    .pixel-shadow-lg {
+      text-shadow:
+        4px 4px 0 #000,
+        -2px -2px 0 #000,
+        2px -2px 0 #000,
+        -2px 2px 0 #000,
+        2px 2px 0 #000;
+    }
+
+    @keyframes arcadeBlink {
+      0%, 45% { opacity: 1; }
+      50%, 95% { opacity: 0.25; }
+      100% { opacity: 1; }
+    }
+
+    .arcade-blink {
+      animation: arcadeBlink 1.35s steps(1, end) infinite;
+    }
+
+    /* ——— Clouds ——— */
+    .cloud-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .cloud-track {
+      position: absolute;
+      left: 0;
+      display: flex;
+      width: 200%;
+      will-change: transform;
+    }
+
+    .cloud-track--top {
+      top: 10%;
+      animation: cloudScroll 48s linear infinite;
+    }
+
+    .cloud-track--mid {
+      top: 24%;
+      animation: cloudScroll 72s linear infinite;
+      opacity: 0.85;
+    }
+
+    .cloud-track--low {
+      bottom: 22%;
+      top: auto;
+      animation: cloudScroll 60s linear infinite reverse;
+      opacity: 0.7;
+    }
+
+    @keyframes cloudScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .cloud-strip {
+      display: flex;
+      width: 50%;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 4vw;
+    }
+
+    .cloud {
+      position: relative;
+      background: #fff;
+      border-radius: 9999px;
+      box-shadow:
+        18px 8px 0 -4px #fff,
+        -16px 6px 0 -2px #fff,
+        0 10px 0 -6px #fff;
+      flex-shrink: 0;
+    }
+
+    @keyframes floatHover {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes blockGlow {
+      0%, 100% {
+        box-shadow: 3px 3px 0 #000, 0 0 0 0 rgba(248, 216, 47, 0.4);
+      }
+      50% {
+        box-shadow: 3px 3px 0 #000, 0 0 18px 4px rgba(248, 216, 47, 0.55);
+      }
+    }
+
+    .mario-block-stack {
+      animation: floatHover 2.2s ease-in-out infinite;
+    }
+
+    .question-block {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(180deg, #f8d82f 0%, #e8b800 100%);
+      border: 3px solid #000;
+      box-shadow: 3px 3px 0 #000;
+      animation: blockGlow 1.6s ease-in-out infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .question-block span {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 1.35rem;
+      color: #c84c0c;
+      text-shadow: 2px 2px 0 #000;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .start-cta {
+      background: #ffffff;
+      color: #111111;
+      border: none;
+      opacity: 1;
+      box-shadow:
+        0 4px 0 rgba(0, 0, 0, 0.12),
+        0 12px 32px rgba(0, 0, 0, 0.18);
+      transition:
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.25s ease;
+    }
+
+    .start-cta:hover,
+    .start-cta:focus-visible {
+      outline: none;
+      transform: translateY(-2px) scale(1.03);
+      box-shadow:
+        0 0 0 3px rgba(255, 255, 255, 0.55),
+        0 0 28px rgba(255, 255, 255, 0.7),
+        0 0 48px rgba(248, 216, 47, 0.35),
+        0 14px 36px rgba(0, 0, 0, 0.22);
+    }
+
+    .start-cta:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    /* ——— Screen phases ——— */
+    .start-screen,
+    #transition-scene,
+    .level-up-screen {
+      transition:
+        opacity 0.4s ease,
+        visibility 0.4s ease;
+    }
+
+    #transition-scene,
+    .level-up-screen {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    body.state-transitioning .start-screen {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    body.state-transitioning #transition-scene {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: none;
+    }
+
+    body.state-level-up .start-screen,
+    body.state-level-up #transition-scene {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    body.state-level-up .level-up-screen {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    /* ——— Transition scene — mobile-compact 320px stage ——— */
+    #transition-scene {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+    }
+
+    .scene-stage {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      height: 16rem; /* h-64 */
+      margin-left: auto;
+      margin-right: auto;
+      overflow: hidden;
+    }
+
+    .scene-ground {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 28px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #c84c0c 0 12px,
+          #a03a08 12px 24px
+        ),
+        #c84c0c;
+      border-top: 3px solid #000;
+      image-rendering: pixelated;
+      z-index: 2;
+    }
+
+    .scene-ground::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 7px;
+      background: #00a800;
+      border-bottom: 2px solid #000;
+    }
+
+    /* Flagpole — left side of 320px stage */
+    .flagpole {
+      position: absolute;
+      left: 1rem; /* left-4 */
+      bottom: 28px;
+      width: 40px;
+      height: 10rem; /* h-40 */
+      z-index: 4;
+      image-rendering: pixelated;
+    }
+
+    .pole-ball {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      margin-left: -6px;
+      background: #f8d82f;
+      border: 2px solid #000;
+      border-radius: 50%;
+      z-index: 3;
+    }
+
+    .pole-shaft {
+      position: absolute;
+      top: 10px;
+      bottom: 8px;
+      left: 50%;
+      width: 6px;
+      margin-left: -3px;
+      background: #00b800;
+      border-left: 2px solid #000;
+      border-right: 2px solid #000;
+      z-index: 1;
+    }
+
+    .pole-base {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 22px;
+      height: 10px;
+      margin-left: -11px;
+      background: #fff;
+      border: 2px solid #000;
+      z-index: 2;
+    }
+
+    .flag {
+      position: absolute;
+      top: 14px;
+      left: calc(50% + 3px);
+      width: 28px;
+      height: 18px;
+      background: #e52521;
+      border: 2px solid #000;
+      z-index: 2;
+      transform-origin: left center;
+      clip-path: polygon(0 0, 100% 15%, 85% 50%, 100% 85%, 0 100%);
+    }
+
+    .flag::after {
+      content: '';
+      position: absolute;
+      inset: 3px 6px 3px 3px;
+      background: #fff;
+      clip-path: polygon(0 20%, 100% 0, 70% 50%, 100% 100%, 0 80%);
+      opacity: 0.35;
+    }
+
+    /* Castle — right side of 320px stage */
+    .castle {
+      position: absolute;
+      right: 1rem; /* right-4 */
+      bottom: 28px;
+      width: 5.5rem;
+      height: 8rem; /* ~h-32 */
+      z-index: 3;
+      image-rendering: pixelated;
+    }
+
+    .castle-body {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: 0;
+      top: 28%;
+      background: #b8b8b8;
+      border: 3px solid #000;
+    }
+
+    .castle-battlement {
+      position: absolute;
+      left: 4%;
+      right: 4%;
+      top: 18%;
+      height: 14%;
+      display: flex;
+      gap: 3px;
+      z-index: 2;
+    }
+
+    .castle-battlement span {
+      flex: 1;
+      background: #b8b8b8;
+      border: 2px solid #000;
+    }
+
+    .castle-tower {
+      position: absolute;
+      width: 28%;
+      top: 0;
+      bottom: 55%;
+      background: #b8b8b8;
+      border: 3px solid #000;
+      z-index: 1;
+    }
+
+    .castle-tower--l { left: 6%; }
+    .castle-tower--r { right: 6%; }
+
+    .castle-door {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 30%;
+      height: 36%;
+      margin-left: -15%;
+      background: #1a1a1a;
+      border: 3px solid #000;
+      border-bottom: none;
+      z-index: 4;
+      border-radius: 40% 40% 0 0 / 28% 28% 0 0;
+    }
+
+    .castle-window {
+      position: absolute;
+      width: 12%;
+      height: 12%;
+      background: #1a1a1a;
+      border: 2px solid #000;
+      top: 42%;
+      z-index: 4;
+    }
+
+    .castle-window--l { left: 22%; }
+    .castle-window--r { right: 22%; }
+
+    /* Transition Mario — h-10 */
+    .pixel-sprite {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      -ms-interpolation-mode: nearest-neighbor;
+      user-select: none;
+      pointer-events: none;
+      flex-shrink: 0;
+    }
+
+    #transition-mario {
+      position: absolute;
+      width: 2.5rem;  /* h-10 / w-10 */
+      height: 2.5rem;
+      z-index: 6;
+      filter: drop-shadow(2px 2px 0 #000);
+      opacity: 0;
+      left: -40px;
+      bottom: 28px;
+    }
+
+    /*
+     * Compact path inside 320px stage:
+     * pole ~ left:16px → castle door ~ left:230px (~130px walk)
+     */
+    @keyframes jump-to-pole {
+      0% {
+        opacity: 1;
+        left: -40px;
+        bottom: 28px;
+        transform: rotate(-10deg);
+      }
+      55% {
+        left: 14px;
+        bottom: 158px;
+        transform: rotate(6deg);
+      }
+      100% {
+        opacity: 1;
+        left: 18px;
+        bottom: 148px;
+        transform: rotate(0deg);
+      }
+    }
+
+    @keyframes slide-down {
+      0% {
+        opacity: 1;
+        left: 18px;
+        bottom: 148px;
+      }
+      100% {
+        opacity: 1;
+        left: 18px;
+        bottom: 28px;
+      }
+    }
+
+    @keyframes flag-slide-down {
+      0% { top: 14px; }
+      100% { top: calc(100% - 36px); }
+    }
+
+    @keyframes walk-to-castle {
+      0% {
+        opacity: 1;
+        left: 18px;
+        bottom: 28px;
+        transform: scale(1);
+      }
+      65% {
+        opacity: 1;
+        left: 210px;
+        bottom: 28px;
+        transform: scale(1);
+      }
+      85% {
+        opacity: 1;
+        left: 228px;
+        bottom: 34px;
+        transform: scale(0.9);
+      }
+      100% {
+        opacity: 0;
+        left: 242px;
+        bottom: 40px;
+        transform: scale(0.65);
+      }
+    }
+
+    #transition-mario.is-jumping {
+      animation: jump-to-pole 0.6s cubic-bezier(0.22, 0.8, 0.3, 1) forwards;
+    }
+
+    #transition-mario.is-sliding {
+      animation: slide-down 0.95s linear forwards;
+    }
+
+    #transition-mario.is-walking {
+      animation: walk-to-castle 0.7s ease-in forwards;
+    }
+
+    .flag.is-sliding {
+      animation: flag-slide-down 0.95s linear forwards;
+    }
+
+    /* Level-up menu animations */
+    @keyframes dropIn {
+      0% {
+        opacity: 0;
+        transform: translateY(-40px);
+      }
+      60% {
+        opacity: 1;
+        transform: translateY(6px);
+      }
+      80% {
+        transform: translateY(-3px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes menuFade {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    body.state-level-up .level-title-row {
+      animation: dropIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+    }
+
+    body.state-level-up .world-menu {
+      animation: menuFade 0.5s ease 0.4s both;
+    }
+
+    body.state-level-up .world-btn {
+      animation: menuFade 0.4s ease both;
+    }
+
+    body.state-level-up .world-btn:nth-child(1) { animation-delay: 0.48s; }
+    body.state-level-up .world-btn:nth-child(2) { animation-delay: 0.56s; }
+    body.state-level-up .world-btn:nth-child(3) { animation-delay: 0.64s; }
+    body.state-level-up .world-btn:nth-child(4) { animation-delay: 0.72s; }
+    body.state-level-up .world-btn:nth-child(5) { animation-delay: 0.80s; }
+
+    body.state-level-up .guide-row {
+      animation: menuFade 0.45s ease 0.8s both;
+    }
+
+    .world-btn {
+      display: block;
+      width: 100%;
+      background: #fff8dc;
+      color: #111;
+      border: 4px solid #000;
+      box-shadow: 4px 4px 0 #000;
+      font-family: 'Press Start 2P', monospace;
+      text-align: left;
+      text-decoration: none;
+      transition:
+        background-color 0.12s steps(2),
+        color 0.12s steps(2),
+        box-shadow 0.12s steps(2),
+        transform 0.12s steps(2);
+    }
+
+    .world-btn:nth-child(2) { background: #f5f5f5; }
+    .world-btn:nth-child(3) { background: #ffe4b5; }
+    .world-btn:nth-child(4) { background: #e8f4ff; }
+    .world-btn:nth-child(5) { background: #e8ffe8; }
+
+    .world-btn:hover,
+    .world-btn:focus-visible {
+      outline: none;
+      background: #111;
+      color: #f8d82f;
+      box-shadow: 6px 6px 0 #000;
+      transform: translate(-2px, -2px);
+    }
+
+    .world-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 #000;
+    }
+
+    .world-btn .world-label {
+      display: block;
+      font-size: clamp(0.48rem, 2.4vw, 0.62rem);
+      line-height: 1.55;
+      word-break: break-word;
+    }
+
+    .select-hint {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(0.4rem, 2vw, 0.5rem);
+      color: #fff;
+      text-shadow: 2px 2px 0 #000;
+      animation: blinkHint 1.2s steps(2) infinite;
+    }
+
+    @keyframes blinkHint {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    @keyframes marioIdle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .mario-on-block {
+      animation: marioIdle 1.6s ease-in-out infinite;
+      filter: drop-shadow(2px 2px 0 #000);
+      animation-delay: 0.15s;
+    }
+
+    @keyframes starSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.08); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    @keyframes coinFloat {
+      0%, 100% { transform: translateY(0) scaleX(1); }
+      25% { transform: translateY(-6px) scaleX(0.55); }
+      50% { transform: translateY(-2px) scaleX(1); }
+      75% { transform: translateY(-8px) scaleX(0.55); }
+    }
+
+    @keyframes guideBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .star-sprite {
+      animation: starSpin 2.4s linear infinite;
+      filter: drop-shadow(2px 2px 0 #000);
+    }
+
+    .coin-sprite {
+      animation: coinFloat 0.9s ease-in-out infinite;
+      filter: drop-shadow(2px 2px 0 #000);
+    }
+
+    .guide-sprite {
+      animation: guideBob 1.3s ease-in-out infinite;
+      filter: drop-shadow(2px 2px 0 #000);
+    }
+
+    /* Poster modal frame */
+    .poster-frame {
+      background: #fff8dc;
+      border: 5px solid #000;
+      box-shadow: 6px 6px 0 #000;
+    }
+
+    .poster-close {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.55rem;
+      line-height: 1.4;
+      background: #e52521;
+      color: #fff;
+      border: 4px solid #000;
+      box-shadow: 3px 3px 0 #000;
+      cursor: pointer;
+      transition: transform 0.1s steps(1), box-shadow 0.1s steps(1);
+    }
+
+    .poster-close:hover,
+    .poster-close:focus-visible {
+      outline: none;
+      background: #111;
+      color: #f8d82f;
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #000;
+    }
+
+    .poster-close:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #000;
+    }
+
+    /* Language toggle — retro floating HUD */
+    .lang-switch {
+      position: fixed;
+      top: max(0.75rem, env(safe-area-inset-top));
+      right: max(0.75rem, env(safe-area-inset-right));
+      z-index: 40;
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      border: 3px solid #000;
+      box-shadow: 3px 3px 0 #000;
+      background: #fff8dc;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.55rem;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .lang-switch button {
+      border: none;
+      background: transparent;
+      color: #111;
+      padding: 0.55rem 0.65rem;
+      cursor: pointer;
+      transition: background-color 0.1s steps(1), color 0.1s steps(1);
+    }
+
+    .lang-switch button + button {
+      border-left: 3px solid #000;
+    }
+
+    .lang-switch button.is-active {
+      background: #111;
+      color: #f8d82f;
+    }
+
+    .lang-switch button:hover:not(.is-active),
+    .lang-switch button:focus-visible:not(.is-active) {
+      outline: none;
+      background: #f8d82f;
+    }
+
+    .poster-summary {
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: #1a1a1a;
+      text-align: left;
+      margin: 0 0 0.75rem;
+      padding: 0 0.25rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cloud-track,
+      .mario-block-stack,
+      .question-block,
+      .arcade-blink,
+      .select-hint,
+      .mario-on-block,
+      .star-sprite,
+      .coin-sprite,
+      .guide-sprite,
+      #transition-mario.is-jumping,
+      #transition-mario.is-sliding,
+      #transition-mario.is-walking,
+      .flag.is-sliding,
+      body.state-level-up .level-title-row,
+      body.state-level-up .world-menu,
+      body.state-level-up .world-btn,
+      body.state-level-up .guide-row {
+        animation: none !important;
+      }
+      .arcade-blink { opacity: 1; }
+      .start-screen,
+      #transition-scene,
+      .level-up-screen {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="overflow-hidden overflow-x-hidden font-sans antialiased" lang="tr">
+  <!-- Retro language toggle (visible on all screens except under modal) -->
+  <div class="lang-switch" role="group" aria-label="Language">
+    <button type="button" id="lang-tr" class="is-active" onclick="switchLanguage('tr')" aria-pressed="true">TR</button>
+    <button type="button" id="lang-en" onclick="switchLanguage('en')" aria-pressed="false">EN</button>
+  </div>
+
+  <!-- Scrolling clouds -->
+  <div class="cloud-layer" aria-hidden="true">
+    <div class="cloud-track cloud-track--top">
+      <div class="cloud-strip">
+        <div class="cloud h-6 w-14 sm:h-8 sm:w-20"></div>
+        <div class="cloud mt-4 h-5 w-12 sm:h-7 sm:w-16"></div>
+        <div class="cloud h-6 w-16 sm:h-8 sm:w-24"></div>
+        <div class="cloud mt-2 h-5 w-14 sm:h-6 sm:w-18"></div>
+      </div>
+      <div class="cloud-strip">
+        <div class="cloud h-6 w-14 sm:h-8 sm:w-20"></div>
+        <div class="cloud mt-4 h-5 w-12 sm:h-7 sm:w-16"></div>
+        <div class="cloud h-6 w-16 sm:h-8 sm:w-24"></div>
+        <div class="cloud mt-2 h-5 w-14 sm:h-6 sm:w-18"></div>
+      </div>
+    </div>
+    <div class="cloud-track cloud-track--mid">
+      <div class="cloud-strip">
+        <div class="cloud h-5 w-12 opacity-90 sm:h-6 sm:w-16"></div>
+        <div class="cloud mt-6 h-6 w-16 sm:h-8 sm:w-22"></div>
+        <div class="cloud h-4 w-10 sm:h-5 sm:w-14"></div>
+      </div>
+      <div class="cloud-strip">
+        <div class="cloud h-5 w-12 opacity-90 sm:h-6 sm:w-16"></div>
+        <div class="cloud mt-6 h-6 w-16 sm:h-8 sm:w-22"></div>
+        <div class="cloud h-4 w-10 sm:h-5 sm:w-14"></div>
+      </div>
+    </div>
+    <div class="cloud-track cloud-track--low">
+      <div class="cloud-strip">
+        <div class="cloud h-5 w-16 sm:h-6 sm:w-20"></div>
+        <div class="cloud mt-3 h-4 w-12 sm:h-5 sm:w-14"></div>
+        <div class="cloud h-5 w-14 sm:h-7 sm:w-18"></div>
+      </div>
+      <div class="cloud-strip">
+        <div class="cloud h-5 w-16 sm:h-6 sm:w-20"></div>
+        <div class="cloud mt-3 h-4 w-12 sm:h-5 sm:w-14"></div>
+        <div class="cloud h-5 w-14 sm:h-7 sm:w-18"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Start screen -->
+  <section
+    class="start-screen relative z-10 flex min-h-screen w-full flex-col items-center justify-center gap-6 overflow-x-hidden px-5"
+    aria-label="Error 404"
+  >
+    <div class="select-none text-center">
+      <h1 class="pixel-shadow-lg font-pixel text-[clamp(1.35rem,7vw,2.25rem)] leading-none tracking-wide text-white">
+        ERROR 404
+      </h1>
+      <p
+        class="arcade-blink pixel-shadow mt-5 font-pixel text-[clamp(0.48rem,2.6vw,0.72rem)] leading-relaxed text-mario-gold sm:mt-6"
+        data-i18n="subtitle"
+      >
+        ÖĞRENCİ BULUNAMADI.
+      </p>
+    </div>
+
+    <div class="mario-block-stack flex flex-col items-center gap-0" aria-hidden="true">
+      <img
+        class="pixel-sprite mario-on-block mb-0.5 h-14 w-14 sm:h-16 sm:w-16"
+        src="https://icons.iconarchive.com/icons/ph03nyx/super-mario/128/Retro-Mario-icon.png"
+        width="64"
+        height="64"
+        alt=""
+        decoding="async"
+      />
+      <div class="question-block">
+        <span>?</span>
+      </div>
+    </div>
+
+    <button
+      id="start-level-up"
+      type="button"
+      class="start-cta rounded-full px-8 py-3.5 font-sans text-sm font-semibold tracking-wide sm:px-10 sm:py-4 sm:text-[15px]"
+      data-i18n="startBtn"
+      data-i18n-aria="startBtn"
+      aria-label="Mühendis Modunu Başlat"
+    >
+      Mühendis Modunu Başlat
+    </button>
+  </section>
+
+  <!-- Flagpole & Castle transition — compact 320px mobile stage -->
+  <div id="transition-scene" aria-hidden="true" aria-label="Flagpole sequence">
+    <div class="scene-stage">
+      <div class="flagpole" aria-hidden="true">
+        <div class="pole-ball"></div>
+        <div class="pole-shaft"></div>
+        <div class="flag" id="scene-flag"></div>
+        <div class="pole-base"></div>
+      </div>
+
+      <div class="castle" aria-hidden="true">
+        <div class="castle-tower castle-tower--l"></div>
+        <div class="castle-tower castle-tower--r"></div>
+        <div class="castle-battlement">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="castle-body"></div>
+        <div class="castle-window castle-window--l"></div>
+        <div class="castle-window castle-window--r"></div>
+        <div class="castle-door"></div>
+      </div>
+
+      <img
+        id="transition-mario"
+        class="pixel-sprite"
+        src="https://icons.iconarchive.com/icons/ph03nyx/super-mario/128/Retro-Mario-icon.png"
+        width="40"
+        height="40"
+        alt=""
+        decoding="async"
+      />
+
+      <div class="scene-ground" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- Level Up / World Select -->
+  <section
+    class="level-up-screen absolute inset-0 z-20 flex min-h-screen w-full flex-col items-center justify-center overflow-x-hidden px-4 py-5 sm:px-6"
+    aria-label="Level Up — World Select"
+    aria-hidden="true"
+  >
+    <div class="mx-auto flex w-full max-w-lg flex-col items-center gap-4 sm:gap-5">
+      <div class="level-title-row flex items-center justify-center gap-2 sm:gap-3">
+        <img
+          class="pixel-sprite star-sprite h-8 w-8 sm:h-10 sm:w-10"
+          src="https://icons.iconarchive.com/icons/ph03nyx/super-mario/128/Retro-Star-icon.png"
+          width="40"
+          height="40"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+        />
+        <h2
+          class="pixel-shadow-lg select-none text-center font-pixel text-[clamp(0.65rem,3.5vw,1.1rem)] leading-snug text-mario-gold"
+          data-i18n="levelUp"
+        >
+          LEVEL UP: MÜHENDİS!
+        </h2>
+        <img
+          class="pixel-sprite coin-sprite h-7 w-7 sm:h-9 sm:w-9"
+          src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Super_Mario_Bros._coin_edited.PNG"
+          width="36"
+          height="36"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+        />
+      </div>
+
+      <p class="select-hint select-none" aria-hidden="true" data-i18n="selectWorld">▼ BİR DÜNYA SEÇ ▼</p>
+
+      <nav class="world-menu flex w-full flex-col gap-3" aria-label="World Select">
+        <a href="https://www.linkedin.com/in/suleboyaci/" target="_blank" rel="noopener noreferrer" class="world-btn px-3.5 py-3.5 sm:px-4 sm:py-4">
+          <span class="world-label" data-i18n="world1">WORLD 1: LinkedIn (Karakter İstatistikleri)</span>
+        </a>
+        <a href="https://github.com/Suleboyaci" target="_blank" rel="noopener noreferrer" class="world-btn px-3.5 py-3.5 sm:px-4 sm:py-4">
+          <span class="world-label" data-i18n="world2">WORLD 2: GitHub (Kaynak Kodlarım)</span>
+        </a>
+        <a href="https://karyasoftware.com/" target="_blank" rel="noopener noreferrer" class="world-btn px-3.5 py-3.5 sm:px-4 sm:py-4">
+          <span class="world-label" data-i18n="world3">WORLD 3: Karya Software (Yeni Merkez)</span>
+        </a>
+        <a
+          href="#"
+          class="world-btn px-3.5 py-3.5 sm:px-4 sm:py-4"
+          onclick="openPosterModal(); return false;"
+        >
+          <span class="world-label" data-i18n="world4">WORLD 4: Yapay Zeka & Medikal Ar-Ge</span>
+        </a>
+        <a href="https://menifyai.com" target="_blank" rel="noopener noreferrer" class="world-btn px-3.5 py-3.5 sm:px-4 sm:py-4">
+          <span class="world-label" data-i18n="world5">WORLD 5: QR Menü Projesi</span>
+        </a>
+      </nav>
+
+      <div class="guide-row mt-1 flex items-center justify-center gap-4" aria-hidden="true">
+        <img
+          class="pixel-sprite guide-sprite h-10 w-10 sm:h-12 sm:w-12"
+          src="https://icons.iconarchive.com/icons/ph03nyx/super-mario/128/Retro-Mushroom-1UP-icon.png"
+          width="48"
+          height="48"
+          alt=""
+          decoding="async"
+        />
+        <img
+          class="pixel-sprite coin-sprite h-8 w-8 sm:h-9 sm:w-9"
+          src="https://icons.iconarchive.com/icons/ph03nyx/super-mario/128/Retro-Coin-icon.png"
+          width="36"
+          height="36"
+          alt=""
+          decoding="async"
+          style="animation-delay: 0.2s"
+        />
+        <img
+          class="pixel-sprite guide-sprite h-10 w-10 sm:h-12 sm:w-12"
+          src="https://img.icons8.com/color/96/luigi.png"
+          width="48"
+          height="48"
+          alt=""
+          decoding="async"
+          style="animation-delay: 0.35s"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- TÜBİTAK poster modal -->
+  <div
+    id="poster-modal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-90 p-4"
+    aria-hidden="true"
+    role="dialog"
+    aria-label="TÜBİTAK 2209-A Poster"
+    onclick="if (event.target === this) closePosterModal()"
+  >
+    <div class="relative flex w-full max-w-2xl flex-col">
+      <div class="poster-frame relative max-h-[85vh] w-full overflow-y-auto p-3 pt-12 sm:p-4 sm:pt-14">
+        <button
+          type="button"
+          class="poster-close absolute right-2 top-2 z-10 px-2.5 py-2"
+          onclick="closePosterModal()"
+          data-i18n="closeBtn"
+          data-i18n-aria="closeAria"
+          aria-label="Kapat"
+        >
+          KAPAT [X]
+        </button>
+        <p class="poster-summary" data-i18n="posterSummary">
+          TÜBİTAK 2209-A kapsamında geliştirilen medikal yapay zekâ araştırması: OCT ve fundus görüntülerinden diyabetik retinopati tespiti ve klinik karar desteği.
+        </p>
+        <iframe
+          src="poster.pdf"
+          class="h-[65vh] w-full rounded-sm border-4 border-black bg-white"
+          title="TÜBİTAK 2209-A Poster"
+        ></iframe>
+      </div>
+      <div class="mb-2 mt-4 text-center">
+        <a
+          href="poster.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono text-sm text-yellow-300 underline transition-colors duration-200 hover:text-white"
+          data-i18n="pdfFallback"
+        >
+          [ PDF Yüklenmediyse Tam Ekran Açmak İçin Buraya Tıkla ]
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var I18N = {
+      tr: {
+        subtitle: 'ÖĞRENCİ BULUNAMADI.',
+        startBtn: 'Mühendis Modunu Başlat',
+        levelUp: 'LEVEL UP: MÜHENDİS!',
+        selectWorld: '▼ BİR DÜNYA SEÇ ▼',
+        world1: 'WORLD 1: LinkedIn (Karakter İstatistikleri)',
+        world2: 'WORLD 2: GitHub (Kaynak Kodlarım)',
+        world3: 'WORLD 3: Karya Software (Yeni Merkez)',
+        world4: 'WORLD 4: Yapay Zeka & Medikal Ar-Ge',
+        world5: 'WORLD 5: QR Menü Projesi',
+        closeBtn: 'KAPAT [X]',
+        closeAria: 'Kapat',
+        posterSummary:
+          'TÜBİTAK 2209-A kapsamında geliştirilen medikal yapay zekâ araştırması: OCT ve fundus görüntülerinden diyabetik retinopati tespiti ve klinik karar desteği.',
+        pdfFallback: '[ PDF Yüklenmediyse Tam Ekran Açmak İçin Buraya Tıkla ]',
+        docTitleStart: 'ERROR 404 | Öğrenci Bulunamadı',
+        docTitleLevel: 'LEVEL UP: MÜHENDİS!',
+      },
+      en: {
+        subtitle: 'STUDENT NOT FOUND',
+        startBtn: 'Start Engineer Mode',
+        levelUp: 'LEVEL UP: ENGINEER!',
+        selectWorld: '▼ SELECT A WORLD ▼',
+        world1: 'WORLD 1: LinkedIn (Character Stats)',
+        world2: 'WORLD 2: GitHub (Source Codes)',
+        world3: 'WORLD 3: Karya Software (New Base)',
+        world4: 'WORLD 4: AI & Medical R&D',
+        world5: 'WORLD 5: QR Menu Project',
+        closeBtn: 'CLOSE [X]',
+        closeAria: 'Close',
+        posterSummary:
+          'Medical AI research developed under TÜBİTAK 2209-A: diabetic retinopathy detection from OCT and fundus images with clinical decision support.',
+        pdfFallback: '[ If the PDF did not load, tap here to open full screen ]',
+        docTitleStart: 'ERROR 404 | Student Not Found',
+        docTitleLevel: 'LEVEL UP: ENGINEER!',
+      },
+    };
+
+    var currentLang = 'tr';
+
+    function switchLanguage(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      document.body.setAttribute('lang', lang);
+      document.documentElement.setAttribute('lang', lang);
+
+      var dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var key = el.getAttribute('data-i18n');
+        if (dict[key] != null) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+        var key = el.getAttribute('data-i18n-aria');
+        if (dict[key] != null) el.setAttribute('aria-label', dict[key]);
+      });
+
+      var btnTr = document.getElementById('lang-tr');
+      var btnEn = document.getElementById('lang-en');
+      if (btnTr && btnEn) {
+        btnTr.classList.toggle('is-active', lang === 'tr');
+        btnEn.classList.toggle('is-active', lang === 'en');
+        btnTr.setAttribute('aria-pressed', lang === 'tr' ? 'true' : 'false');
+        btnEn.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+      }
+
+      if (document.body.classList.contains('state-level-up')) {
+        document.title = dict.docTitleLevel;
+      } else {
+        document.title = dict.docTitleStart;
+      }
+
+      try {
+        localStorage.setItem('mezuniyet-lang', lang);
+      } catch (e) {}
+    }
+
+    function openPosterModal() {
+      var modal = document.getElementById('poster-modal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closePosterModal() {
+      var modal = document.getElementById('poster-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    (function () {
+      try {
+        var saved = localStorage.getItem('mezuniyet-lang');
+        if (saved === 'en' || saved === 'tr') switchLanguage(saved);
+      } catch (e) {}
+
+      const startBtn = document.getElementById('start-level-up');
+      const transitionScene = document.getElementById('transition-scene');
+      const levelUpScreen = document.querySelector('.level-up-screen');
+      const mario = document.getElementById('transition-mario');
+      const flag = document.getElementById('scene-flag');
+
+      if (!startBtn || !mario) return;
+
+      var busy = false;
+
+      function clearMarioAnim() {
+        mario.classList.remove('is-jumping', 'is-sliding', 'is-walking');
+      }
+
+      function showLevelUp() {
+        document.body.classList.remove('state-transitioning');
+        document.body.classList.add('state-level-up');
+        if (transitionScene) transitionScene.setAttribute('aria-hidden', 'true');
+        if (levelUpScreen) levelUpScreen.setAttribute('aria-hidden', 'false');
+        document.title = I18N[currentLang].docTitleLevel;
+      }
+
+      function runSequence() {
+        window.setTimeout(function () {
+          clearMarioAnim();
+          void mario.offsetWidth;
+          mario.classList.add('is-jumping');
+        }, 250);
+
+        window.setTimeout(function () {
+          clearMarioAnim();
+          void mario.offsetWidth;
+          mario.classList.add('is-sliding');
+          if (flag) {
+            flag.classList.remove('is-sliding');
+            void flag.offsetWidth;
+            flag.classList.add('is-sliding');
+          }
+        }, 900);
+
+        window.setTimeout(function () {
+          clearMarioAnim();
+          void mario.offsetWidth;
+          mario.classList.add('is-walking');
+        }, 1900);
+
+        window.setTimeout(showLevelUp, 2650);
+      }
+
+      startBtn.addEventListener('click', function () {
+        if (busy || document.body.classList.contains('state-level-up')) return;
+        busy = true;
+
+        document.body.classList.add('state-transitioning');
+        if (transitionScene) transitionScene.setAttribute('aria-hidden', 'false');
+
+        runSequence();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closePosterModal();
+      });
+    })();
+  </script>
+</body>
+</html>
