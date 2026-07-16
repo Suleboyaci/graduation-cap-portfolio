@@ -466,10 +466,15 @@
 
     #transition-mario {
       position: absolute;
-      width: 2.5rem;  /* h-10 / w-10 */
-      height: 2.5rem;
+      width: 2.25rem;
+      height: 3.25rem;
+      object-fit: contain;
       z-index: 6;
-      filter: drop-shadow(2px 2px 0 #000);
+      filter:
+        drop-shadow(2px 2px 0 #000)
+        drop-shadow(0 0 5px rgba(255, 182, 220, 0.55))
+        drop-shadow(0 0 11px rgba(255, 214, 120, 0.35));
+      animation: peachGlow 1.8s ease-in-out infinite;
       opacity: 0;
       left: -40px;
       bottom: 28px;
@@ -606,7 +611,6 @@
     body.state-level-up .world-btn:nth-child(2) { animation-delay: 0.56s; }
     body.state-level-up .world-btn:nth-child(3) { animation-delay: 0.64s; }
     body.state-level-up .world-btn:nth-child(4) { animation-delay: 0.72s; }
-    body.state-level-up .world-btn:nth-child(5) { animation-delay: 0.80s; }
 
     body.state-level-up .guide-row {
       animation: menuFade 0.45s ease 0.8s both;
@@ -632,7 +636,6 @@
     .world-btn:nth-child(2) { background: #f5f5f5; }
     .world-btn:nth-child(3) { background: #ffe4b5; }
     .world-btn:nth-child(4) { background: #e8f4ff; }
-    .world-btn:nth-child(5) { background: #e8ffe8; }
 
     .world-btn:hover,
     .world-btn:focus-visible {
@@ -669,14 +672,44 @@
     }
 
     @keyframes marioIdle {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-3px); }
+      0%, 100% {
+        transform: translateY(0);
+        filter:
+          drop-shadow(2px 2px 0 #000)
+          drop-shadow(0 0 4px rgba(255, 182, 220, 0.55))
+          drop-shadow(0 0 10px rgba(255, 214, 120, 0.35));
+      }
+      50% {
+        transform: translateY(-3px);
+        filter:
+          drop-shadow(2px 2px 0 #000)
+          drop-shadow(0 0 8px rgba(255, 182, 220, 0.85))
+          drop-shadow(0 0 16px rgba(255, 214, 120, 0.55));
+      }
     }
 
     .mario-on-block {
       animation: marioIdle 1.6s ease-in-out infinite;
-      filter: drop-shadow(2px 2px 0 #000);
+      filter:
+        drop-shadow(2px 2px 0 #000)
+        drop-shadow(0 0 5px rgba(255, 182, 220, 0.6))
+        drop-shadow(0 0 12px rgba(255, 214, 120, 0.4));
       animation-delay: 0.15s;
+    }
+
+    @keyframes peachGlow {
+      0%, 100% {
+        filter:
+          drop-shadow(2px 2px 0 #000)
+          drop-shadow(0 0 4px rgba(255, 182, 220, 0.5))
+          drop-shadow(0 0 9px rgba(255, 214, 120, 0.3));
+      }
+      50% {
+        filter:
+          drop-shadow(2px 2px 0 #000)
+          drop-shadow(0 0 7px rgba(255, 182, 220, 0.8))
+          drop-shadow(0 0 14px rgba(255, 214, 120, 0.5));
+      }
     }
 
     @keyframes starSpin {
@@ -807,6 +840,7 @@
       .star-sprite,
       .coin-sprite,
       .guide-sprite,
+      #transition-mario,
       #transition-mario.is-jumping,
       #transition-mario.is-sliding,
       #transition-mario.is-walking,
@@ -894,10 +928,10 @@
 
     <div class="mario-block-stack flex flex-col items-center gap-0" aria-hidden="true">
       <img
-        class="pixel-sprite mario-on-block mb-0.5 h-14 w-14 sm:h-16 sm:w-16"
-        src="https://icons.iconarchive.com/icons/ph03nyx/super-mario/128/Retro-Mario-icon.png"
-        width="64"
-        height="64"
+        class="pixel-sprite mario-on-block mb-0.5 h-16 w-12 object-contain sm:h-[4.5rem] sm:w-14"
+        src="peach-sprite.png"
+        width="48"
+        height="72"
         alt=""
         decoding="async"
       />
@@ -943,9 +977,9 @@
       <img
         id="transition-mario"
         class="pixel-sprite"
-        src="https://icons.iconarchive.com/icons/ph03nyx/super-mario/128/Retro-Mario-icon.png"
-        width="40"
-        height="40"
+        src="peach-sprite.png"
+        width="36"
+        height="52"
         alt=""
         decoding="async"
       />
@@ -1006,9 +1040,6 @@
           onclick="openPosterModal(); return false;"
         >
           <span class="world-label" data-i18n="world4">WORLD 4: Yapay Zeka & Medikal Ar-Ge</span>
-        </a>
-        <a href="https://menifyai.com" target="_blank" rel="noopener noreferrer" class="world-btn px-3.5 py-3.5 sm:px-4 sm:py-4">
-          <span class="world-label" data-i18n="world5">WORLD 5: QR Menü Projesi</span>
         </a>
       </nav>
 
@@ -1098,7 +1129,6 @@
         world2: 'WORLD 2: GitHub (Kaynak Kodlarım)',
         world3: 'WORLD 3: Karya Software (Yeni Merkez)',
         world4: 'WORLD 4: Yapay Zeka & Medikal Ar-Ge',
-        world5: 'WORLD 5: QR Menü Projesi',
         closeBtn: 'KAPAT [X]',
         closeAria: 'Kapat',
         posterSummary:
@@ -1116,7 +1146,6 @@
         world2: 'WORLD 2: GitHub (Source Codes)',
         world3: 'WORLD 3: Karya Software (New Base)',
         world4: 'WORLD 4: AI & Medical R&D',
-        world5: 'WORLD 5: QR Menu Project',
         closeBtn: 'CLOSE [X]',
         closeAria: 'Close',
         posterSummary:
